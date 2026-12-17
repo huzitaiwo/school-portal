@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>School | Where Every Student Finds Their Path</title>
+    <meta
+      name="description"
+      content="SchoolPortal is a school where every student can find their path."
+    />
+    <link rel="icon" href="assets/images/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ========== NAVBAR (shared component) ========== -->
+    <header class="navbar" id="navbar">
+      <div class="container navbar__inner">
+        <a href="index.html" class="brand" aria-label="SchoolPortal home">
+          <img
+            src="assets/images/logo-light.svg"
+            alt=""
+            class="brand__logo"
+            width="28"
+            height="28"
+          />
+          <span class="brand__name">SchoolPortal</span>
+        </a>
+
+        <nav class="nav" id="nav" aria-label="Main navigation">
+          <ul class="nav__list">
+            <li><a href="about.html" class="nav__link">About</a></li>
+            <li><a href="academics.html" class="nav__link">Academics</a></li>
+            <li><a href="admissions.html" class="nav__link">Admissions</a></li>
+            <li><a href="contact.html" class="nav__link">Contact</a></li>
+            <li>
+              <a href="student/result.html" class="btn btn--light btn--sm"
+                >Check Result</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ========== HERO ========== -->
+      <section class="hero">
+        <div class="hero__media">
+          <img
+            src="assets/images/hero-campus.jpg"
+            alt="School campus with open walkways and trees"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="container hero__content">
+          <h1 class="hero__title">
+            A school where every student can find their path.
+          </h1>
+          <p class="hero__text">
+            At SchoolPortal, we believe every student has their own strengths,
+            interests, and dreams. Our role is to create a supportive
+            environment where they can learn with confidence, explore new ideas,
+            and grow into who they are meant to be.
+          </p>
+          <div class="hero__actions">
+            <a href="admissions.html" class="btn btn--light"
+              >Apply for Admission</a
+            >
+            <a href="about.html" class="btn btn--ghost">Learn More</a>
+          </div>
+        </div>
+
+        <a
+          href="contact.html#visit"
+          class="tour-card"
+          aria-label="Take a campus tour"
+        >
+          <img
+            src="assets/images/campus-tour-thumb.jpg"
+            alt=""
+            loading="lazy"
+          />
+          <span class="tour-card__label">
+            <svg
+              width="10"
+              height="10"
+              viewBox="0 0 10 10"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M2 1l7 4-7 4z" />
+            </svg>
+            Take a campus tour
+          </span>
+        </a>
+      </section>
+
+      <!-- ========== WHY CHOOSE US ========== -->
+      <section class="section" id="why">
+        <div class="container">
+          <p class="eyebrow">/ Why choose us</p>
+          <h2 class="statement reveal">
+            <span class="muted">We focus on</span> creating a learning
+            environment where students feel supported, connected, and encouraged
+            to do their best every day.
+          </h2>
+
+          <div class="split reveal">
+            <figure class="split__media">
+              <img
+                src="assets/images/feature-building.jpg"
+                alt="Main school building"
+                loading="lazy"
+              />
+            </figure>
+
+            <div class="split__body">
+              <div class="feature-panel" id="featurePanel" aria-live="polite">
+                <span class="feature-panel__num" id="featureNum">01</span>
+                <h3 class="feature-panel__title" id="featureTitle">
+                  Experienced Teachers
+                </h3>
+                <p class="feature-panel__text" id="featureText">
+                  Our teachers take the time to understand each student, helping
+                  them build confidence and develop a genuine love for learning.
+                </p>
+              </div>
+
+              <ul
+                class="feature-list"
+                role="tablist"
+                aria-label="Reasons to choose us"
+              >
+                <li>
+                  <button
+                    class="feature-list__item is-active"
+                    role="tab"
+                    aria-selected="true"
+                    data-num="01"
+                    data-title="Experienced Teachers"
+                    data-text="Our teachers take the time to understand each student, helping them build confidence and develop a genuine love for learning."
+                  >
+                    <span>Experienced Teachers</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="feature-list__item"
+                    role="tab"
+                    aria-selected="false"
+                    data-num="02"
+                    data-title="A Global Community"
+                    data-text="Students learn alongside peers from different backgrounds, building understanding, respect, and lifelong friendships."
+                  >
+                    <span>A global community</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="feature-list__item"
+                    role="tab"
+                    aria-selected="false"
+                    data-num="03"
+                    data-title="Inspiring Learning Spaces"
+                    data-text="Bright classrooms, laboratories, and shared spaces designed to spark curiosity and support every way of learning."
+                  >
+                    <span>Inspiring learning spaces</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="feature-list__item"
+                    role="tab"
+                    aria-selected="false"
+                    data-num="04"
+                    data-title="Supporting Student Growth"
+                    data-text="Guidance and care at every stage, helping students grow academically, personally, and socially."
+                  >
+                    <span>Supporting student growth</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== MEANINGFUL LESSONS ========== -->
+      <section class="section section--tight" id="lessons">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 class="section-head__title">Meaningful lessons</h2>
+            <p class="section-head__text">
+              Through clubs, activities, and community experiences, students
+              discover new passions, build friendships, and create memories that
+              last.
+            </p>
+            <div class="carousel-controls">
+              <button class="icon-btn" id="lessonsPrev" aria-label="Previous">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path d="M10 3L5 8l5 5" />
+                </svg>
+              </button>
+              <button class="icon-btn" id="lessonsNext" aria-label="Next">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path d="M6 3l5 5-5 5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="carousel"
+          id="lessonsTrack"
+          tabindex="0"
+          aria-label="Lessons and activities"
+        >
+          <a href="academics.html" class="card-media">
+            <img
+              src="assets/images/lessons-classroom.jpg"
+              alt="Students in a classroom"
+              loading="lazy"
+            />
+            <span class="card-media__label"
+              >Classroom Learning <i class="arrow">↗</i></span
+            >
+          </a>
+          <a href="academics.html" class="card-media">
+            <img
+              src="assets/images/lessons-stem.jpg"
+              alt="Students working on a STEM project"
+              loading="lazy"
+            />
+            <span class="card-media__label"
+              >STEM &amp; Robotics <i class="arrow">↗</i></span
+            >
+          </a>
+          <a href="academics.html" class="card-media">
+            <img
+              src="assets/images/lessons-arts.jpg"
+              alt="Students in an arts and music class"
+              loading="lazy"
+            />
+            <span class="card-media__label"
+              >Arts &amp; Music <i class="arrow">↗</i></span
+            >
+          </a>
+          <a href="academics.html" class="card-media">
+            <img
+              src="assets/images/lessons-leadership.jpg"
+              alt="Students in a leadership programme"
+              loading="lazy"
+            />
+            <span class="card-media__label"
+              >Leadership Programme <i class="arrow">↗</i></span
+            >
+          </a>
+        </div>
+      </section>
+
+      <!-- ========== ADMISSIONS BAND ========== -->
+      <section class="section" id="admissions">
+        <div class="container">
+          <h2 class="statement statement--md reveal">
+            <span class="muted"
+              >Our admissions team is here to guide your family through each
+              step and</span
+            >
+            help you learn more about SchoolPortal.
+          </h2>
+
+          <div class="duo reveal">
+            <figure class="duo__item duo__item--sm">
+              <img
+                src="assets/images/admissions-campus-1.jpg"
+                alt="School campus entrance"
+                loading="lazy"
+              />
+            </figure>
+            <figure class="duo__item duo__item--lg">
+              <img
+                src="assets/images/admissions-campus-2.jpg"
+                alt="School main building"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+
+          <ol class="steps reveal">
+            <li><span>01</span> Visit our campus</li>
+            <li><span>02</span> Submit application</li>
+            <li><span>03</span> Entrance assessment</li>
+            <li><span>04</span> Welcome to SchoolPortal</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER (shared component) ========== -->
+    <footer class="footer" id="contact">
+      <div class="container footer__grid">
+        <div class="footer__cta">
+          <h2 class="footer__title">
+            Give your child a place to learn, grow, and belong.
+          </h2>
+          <p class="footer__text">
+            At SchoolPortal, every student is welcomed, supported, and
+            encouraged to explore their potential. We invite your family to
+            discover what makes our community special.
+          </p>
+          <a href="admissions.html" class="btn btn--light">Apply Now</a>
+        </div>
+
+        <div class="footer__visit">
+          <p class="footer__label">Visit us</p>
+          <address class="footer__address">
+            SchoolPortal<br />
+            [Street Address, City, Country]
+          </address>
+          <p class="footer__hours">Monday – Friday<br />[8:00 AM – 4:00 PM]</p>
+          <p class="footer__hours">[Phone Number]<br />[Email Address]</p>
+        </div>
+
+        <nav class="footer__col" aria-label="Explore">
+          <p class="footer__label">Explore</p>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="academics.html">Academic programs</a></li>
+            <li><a href="about.html#student-life">Student life</a></li>
+            <li><a href="about.html#campus">Campus</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-label="Admissions">
+          <p class="footer__label">Admissions</p>
+          <ul>
+            <li><a href="admissions.html#apply">How to apply</a></li>
+            <li><a href="admissions.html#fees">Tuition &amp; fees</a></li>
+            <li><a href="contact.html#visit">Schedule a visit</a></li>
+            <li><a href="student/result.html">Check result</a></li>
+            <li><a href="admissions.html#faqs">FAQs</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="container footer__bottom">
+        <p>© <span id="year"></span> SchoolPortal. All rights reserved.</p>
+        <a href="admin/login.html">Staff login</a>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

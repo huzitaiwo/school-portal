@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Result | SchoolPortal</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="../assets/images/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+    <link rel="stylesheet" href="../css/forms.css" />
+    <link rel="stylesheet" href="../css/portal.css" />
+  </head>
+  <body class="portal">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ========== PORTAL TOP BAR (student interface layout) ========== -->
+    <header class="portal-bar">
+      <div class="container portal-bar__inner">
+        <a href="../index.html" class="brand" aria-label="SchoolPortal home">
+          <img
+            src="../assets/images/logo-light.svg"
+            alt=""
+            class="brand__logo"
+            width="28"
+            height="28"
+          />
+          <span class="brand__name">SchoolPortal</span>
+        </a>
+        <div class="portal-bar__user">
+          <span class="portal-bar__name" id="barName">Student</span>
+          <a href="login.html" class="btn btn--outline btn--sm">Log out</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="portal-main">
+      <div class="container">
+        <div class="portal-head">
+          <p class="eyebrow eyebrow--plain">/ Student portal</p>
+          <h1 class="portal-head__title">My result</h1>
+          <p class="portal-head__text">
+            Choose an academic session and term to view your published result.
+          </p>
+        </div>
+
+        <!-- ========== FILTER ========== -->
+        <form class="filter" id="filterForm" novalidate>
+          <div class="field">
+            <label class="field__label" for="session">Academic session</label>
+            <select class="input select" id="session" name="session" required>
+              <option value="">Select session</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="term">Term</label>
+            <select
+              class="input select"
+              id="term"
+              name="term"
+              required
+              disabled
+            >
+              <option value="">Select term</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn--dark filter__btn" id="viewBtn">
+            <span class="btn__label">View result</span>
+            <span class="btn__spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <!-- ========== STATES ========== -->
+        <div class="state" id="stateIdle">
+          <div class="state__icon" aria-hidden="true">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+            >
+              <path d="M6 3h9l4 4v14H6z" />
+              <path d="M14 3v5h5M9 13h7M9 17h5" />
+            </svg>
+          </div>
+          <h2 class="state__title">No result selected</h2>
+          <p class="state__text">
+            Pick a session and term above, then select “View result”.
+          </p>
+        </div>
+
+        <div class="state" id="stateEmpty" hidden>
+          <div class="state__icon" aria-hidden="true">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v6M12 16.5v.5" />
+            </svg>
+          </div>
+          <h2 class="state__title">Result not available</h2>
+          <p class="state__text" id="emptyText">
+            This result has not been published yet. Please check back later or
+            contact the school.
+          </p>
+        </div>
+
+        <div class="state state--error" id="stateError" hidden>
+          <div class="state__icon" aria-hidden="true">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+            >
+              <path d="M12 3l10 18H2z" />
+              <path d="M12 10v5M12 18v.5" />
+            </svg>
+          </div>
+          <h2 class="state__title">Something went wrong</h2>
+          <p class="state__text">
+            We couldn't load your result. Please try again.
+          </p>
+          <button type="button" class="btn btn--dark btn--sm" id="retryBtn">
+            Try again
+          </button>
+        </div>
+
+        <div class="skeleton" id="stateLoading" hidden aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- ========== RESULT SHEET ========== -->
+        <article class="sheet" id="sheet" hidden>
+          <div class="sheet__actions no-print">
+            <button
+              type="button"
+              class="btn btn--outline btn--sm"
+              id="printBtn"
+            >
+              Print
+            </button>
+            <button
+              type="button"
+              class="btn btn--dark btn--sm"
+              id="downloadBtn"
+            >
+              Download PDF
+            </button>
+          </div>
+
+          <header class="sheet__header">
+            <div class="sheet__brand">
+              <img
+                src="../assets/images/logo-light.svg"
+                alt=""
+                class="sheet__logo"
+                width="36"
+                height="36"
+              />
+              <div>
+                <p class="sheet__school">SchoolPortal</p>
+                <p class="sheet__address">[Street Address, City, Country]</p>
+              </div>
+            </div>
+            <div class="sheet__title">
+              <h2>Terminal Report Sheet</h2>
+              <p id="sheetPeriod">—</p>
+            </div>
+          </header>
+
+          <dl class="sheet__info">
+            <div>
+              <dt>Student name</dt>
+              <dd id="iName">—</dd>
+            </div>
+            <div>
+              <dt>Registration number</dt>
+              <dd id="iReg">—</dd>
+            </div>
+            <div>
+              <dt>Class</dt>
+              <dd id="iClass">—</dd>
+            </div>
+            <div>
+              <dt>Class size</dt>
+              <dd id="iSize">—</dd>
+            </div>
+          </dl>
+
+          <div class="table-wrap sheet__table">
+            <table class="table table--result">
+              <thead>
+                <tr>
+                  <th scope="col">Subject</th>
+                  <th scope="col" class="num">CA 1<br /><small>/20</small></th>
+                  <th scope="col" class="num">CA 2<br /><small>/20</small></th>
+                  <th scope="col" class="num">Exam<br /><small>/60</small></th>
+                  <th scope="col" class="num">
+                    Total<br /><small>/100</small>
+                  </th>
+                  <th scope="col">Grade</th>
+                  <th scope="col">Remark</th>
+                </tr>
+              </thead>
+              <tbody id="resultBody"></tbody>
+            </table>
+          </div>
+
+          <div class="summary">
+            <div class="summary__item">
+              <p>Total score</p>
+              <strong id="sTotal">—</strong>
+            </div>
+            <div class="summary__item">
+              <p>Average</p>
+              <strong id="sAvg">—</strong>
+            </div>
+            <div class="summary__item">
+              <p>Position</p>
+              <strong id="sPos">—</strong>
+            </div>
+            <div class="summary__item">
+              <p>Overall grade</p>
+              <strong id="sGrade">—</strong>
+            </div>
+          </div>
+
+          <div class="comments">
+            <div>
+              <p class="comments__label">Class teacher's comment</p>
+              <p id="cTeacher">—</p>
+            </div>
+            <div>
+              <p class="comments__label">Principal's comment</p>
+              <p id="cPrincipal">—</p>
+            </div>
+          </div>
+
+          <footer class="sheet__footer">
+            <p>
+              <strong>Grading key:</strong> A 70–100 · B 60–69 · C 50–59 · D
+              45–49 · E 40–44 · F 0–39
+            </p>
+            <p class="sheet__next" id="nextTerm">—</p>
+          </footer>
+        </article>
+
+        <p class="proto-note no-print">
+          Prototype: this page uses sample data. Result access will be secured
+          with Firebase.
+        </p>
+      </div>
+    </main>
+
+    <script src="../js/result.js"></script>
+  </body>
+</html>

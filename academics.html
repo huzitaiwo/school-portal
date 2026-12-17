@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academics | SchoolPortal</title>
+    <meta
+      name="description"
+      content="Explore SchoolPortal's academic programmes, subjects, and how we assess and report student progress."
+    />
+    <link rel="icon" href="assets/images/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ========== NAVBAR (shared component) ========== -->
+    <header class="navbar navbar--solid" id="navbar">
+      <div class="container navbar__inner">
+        <a href="index.html" class="brand" aria-label="SchoolPortal home">
+          <img
+            src="assets/images/logo-light.svg"
+            alt=""
+            class="brand__logo"
+            width="28"
+            height="28"
+          />
+          <span class="brand__name">SchoolPortal</span>
+        </a>
+
+        <nav class="nav" id="nav" aria-label="Main navigation">
+          <ul class="nav__list">
+            <li><a href="about.html" class="nav__link">About</a></li>
+            <li><a href="academics.html" class="nav__link">Academics</a></li>
+            <li><a href="admissions.html" class="nav__link">Admissions</a></li>
+            <li><a href="contact.html" class="nav__link">Contact</a></li>
+            <li>
+              <a href="student/result.html" class="btn btn--light btn--sm"
+                >Check Result</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ========== PAGE HEADER ========== -->
+      <section class="page-header">
+        <div class="container">
+          <p class="eyebrow">/ Academics</p>
+          <h1 class="page-header__title">
+            Learning that builds confidence, curiosity, and character.
+          </h1>
+          <p class="page-header__text">
+            From the first day to graduation, our programmes are designed to
+            challenge students, support them, and prepare them for what comes
+            next.
+          </p>
+        </div>
+        <figure class="page-header__media container">
+          <img
+            src="assets/images/academics-header.jpg"
+            alt="Students learning in a SchoolPortal classroom"
+            fetchpriority="high"
+          />
+        </figure>
+      </section>
+
+      <!-- ========== LEVELS ========== -->
+      <section class="section section--surface" id="levels">
+        <div class="container">
+          <div class="section-head section-head--simple reveal">
+            <h2 class="section-head__title">Our programmes</h2>
+            <p class="section-head__text">
+              A clear path through every stage of a child's education.
+            </p>
+          </div>
+
+          <div class="cards">
+            <article class="card reveal">
+              <span class="card__num">[Ages 0–0]</span>
+              <h3 class="card__title">Early Years</h3>
+              <p class="card__text">
+                Play-based learning that builds early literacy, numeracy, and
+                social skills in a warm, safe setting.
+              </p>
+            </article>
+            <article class="card reveal">
+              <span class="card__num">[Ages 0–0]</span>
+              <h3 class="card__title">Primary</h3>
+              <p class="card__text">
+                Strong foundations in core subjects, with room for creativity,
+                curiosity, and good habits.
+              </p>
+            </article>
+            <article class="card reveal">
+              <span class="card__num">[Ages 0–0]</span>
+              <h3 class="card__title">Junior Secondary</h3>
+              <p class="card__text">
+                A broad curriculum that deepens understanding and helps students
+                discover their strengths.
+              </p>
+            </article>
+            <article class="card reveal">
+              <span class="card__num">[Ages 0–0]</span>
+              <h3 class="card__title">Senior Secondary</h3>
+              <p class="card__text">
+                Focused subject pathways and careful guidance that prepare
+                students for exams and university.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== PROGRAMME HIGHLIGHTS (reuses split + feature tabs) ========== -->
+      <section class="section" id="highlights">
+        <div class="container">
+          <p class="eyebrow">/ Beyond the textbook</p>
+          <h2 class="statement reveal">
+            <span class="muted">We believe learning sticks when it's</span>
+            hands-on, creative, and connected to the real world.
+          </h2>
+
+          <div class="split reveal">
+            <figure class="split__media">
+              <img
+                src="assets/images/academics-highlight.jpg"
+                alt="Students working on a project"
+                loading="lazy"
+              />
+            </figure>
+
+            <div class="split__body">
+              <div class="feature-panel" id="featurePanel" aria-live="polite">
+                <span class="feature-panel__num" id="featureNum">01</span>
+                <h3 class="feature-panel__title" id="featureTitle">
+                  STEM &amp; Robotics
+                </h3>
+                <p class="feature-panel__text" id="featureText">
+                  Experiments, coding, and building projects that turn science
+                  and mathematics into something students can see and touch.
+                </p>
+              </div>
+
+              <ul
+                class="feature-list"
+                role="tablist"
+                aria-label="Programme highlights"
+              >
+                <li>
+                  <button
+                    class="feature-list__item is-active"
+                    role="tab"
+                    aria-selected="true"
+                    data-num="01"
+                    data-title="STEM &amp; Robotics"
+                    data-text="Experiments, coding, and building projects that turn science and mathematics into something students can see and touch."
+                  >
+                    <span>STEM &amp; robotics</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="feature-list__item"
+                    role="tab"
+                    aria-selected="false"
+                    data-num="02"
+                    data-title="Languages &amp; Literature"
+                    data-text="Reading, writing, and speaking with confidence, in English and in other languages that open doors."
+                  >
+                    <span>Languages &amp; literature</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="feature-list__item"
+                    role="tab"
+                    aria-selected="false"
+                    data-num="03"
+                    data-title="Arts &amp; Music"
+                    data-text="Space to create, perform, and express ideas through visual art, music, drama, and design."
+                  >
+                    <span>Arts &amp; music</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="feature-list__item"
+                    role="tab"
+                    aria-selected="false"
+                    data-num="04"
+                    data-title="Leadership &amp; Service"
+                    data-text="Student councils, mentoring, and community projects that build responsibility and a habit of helping others."
+                  >
+                    <span>Leadership &amp; service</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== CORE SUBJECTS ========== -->
+      <section class="section section--surface" id="subjects">
+        <div class="container">
+          <div class="section-head section-head--simple reveal">
+            <h2 class="section-head__title">Core subjects</h2>
+            <p class="section-head__text">
+              [Replace with the school's official subject list for each level.]
+            </p>
+          </div>
+
+          <div class="cards">
+            <article class="card reveal">
+              <span class="card__num">01</span>
+              <h3 class="card__title">Languages</h3>
+              <p class="card__text">
+                English Language, Literature, [Other languages]
+              </p>
+            </article>
+            <article class="card reveal">
+              <span class="card__num">02</span>
+              <h3 class="card__title">Sciences &amp; Maths</h3>
+              <p class="card__text">
+                Mathematics, Biology, Chemistry, Physics, Computer Studies
+              </p>
+            </article>
+            <article class="card reveal">
+              <span class="card__num">03</span>
+              <h3 class="card__title">Humanities</h3>
+              <p class="card__text">
+                Civic Education, Government, Economics, Geography, [Other
+                subjects]
+              </p>
+            </article>
+            <article class="card reveal">
+              <span class="card__num">04</span>
+              <h3 class="card__title">Creative &amp; Practical</h3>
+              <p class="card__text">
+                Fine Arts, Music, Physical Education, [Other subjects]
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== ASSESSMENT & RESULTS ========== -->
+      <section class="section" id="assessment">
+        <div class="container">
+          <p class="eyebrow">/ Assessment &amp; results</p>
+          <h2 class="statement statement--md reveal">
+            <span class="muted"
+              >Parents and students stay informed every term.</span
+            >
+            Results are published securely and can be checked online with a
+            registration number and PIN.
+          </h2>
+
+          <dl class="stats reveal" style="margin-top: clamp(40px, 6vw, 72px)">
+            <div>
+              <dt>[3]</dt>
+              <dd>Terms per academic session</dd>
+            </div>
+            <div>
+              <dt>[00]</dt>
+              <dd>Assessment points per term</dd>
+            </div>
+            <div>
+              <dt>Online</dt>
+              <dd>Result checking, available anytime</dd>
+            </div>
+            <div>
+              <dt>PDF</dt>
+              <dd>Printable result sheets</dd>
+            </div>
+          </dl>
+
+          <div class="cta__actions reveal" style="margin-top: 32px">
+            <a href="student/result.html" class="btn btn--dark"
+              >Check your result</a
+            >
+            <a href="admissions.html" class="btn btn--outline">Admissions</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== CTA BAND ========== -->
+      <section class="cta">
+        <div class="container cta__inner reveal">
+          <h2 class="cta__title">
+            Ready to see what learning looks like at SchoolPortal?
+          </h2>
+          <div class="cta__actions">
+            <a href="contact.html#visit" class="btn btn--dark"
+              >Schedule a visit</a
+            >
+            <a href="admissions.html" class="btn btn--outline">How to apply</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER (shared component) ========== -->
+    <footer class="footer" id="contact">
+      <div class="container footer__grid">
+        <div class="footer__cta">
+          <h2 class="footer__title">
+            Give your child a place to learn, grow, and belong.
+          </h2>
+          <p class="footer__text">
+            At SchoolPortal, every student is welcomed, supported, and
+            encouraged to explore their potential. We invite your family to
+            discover what makes our community special.
+          </p>
+          <a href="admissions.html" class="btn btn--light">Apply Now</a>
+        </div>
+
+        <div class="footer__visit">
+          <p class="footer__label">Visit us</p>
+          <address class="footer__address">
+            SchoolPortal<br />
+            [Street Address, City, Country]
+          </address>
+          <p class="footer__hours">Monday – Friday<br />[8:00 AM – 4:00 PM]</p>
+          <p class="footer__hours">[Phone Number]<br />[Email Address]</p>
+        </div>
+
+        <nav class="footer__col" aria-label="Explore">
+          <p class="footer__label">Explore</p>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="academics.html">Academic programs</a></li>
+            <li><a href="about.html#student-life">Student life</a></li>
+            <li><a href="about.html#campus">Campus</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-label="Admissions">
+          <p class="footer__label">Admissions</p>
+          <ul>
+            <li><a href="admissions.html#apply">How to apply</a></li>
+            <li><a href="admissions.html#fees">Tuition &amp; fees</a></li>
+            <li><a href="contact.html#visit">Schedule a visit</a></li>
+            <li><a href="student/result.html">Check result</a></li>
+            <li><a href="admissions.html#faqs">FAQs</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="container footer__bottom">
+        <p>© <span id="year"></span> SchoolPortal. All rights reserved.</p>
+        <a href="admin/login.html">Staff login</a>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

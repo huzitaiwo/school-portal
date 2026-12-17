@@ -1,0 +1,409 @@
+/* =========================================================
+   SchoolPortal – Inner page styles
+   Load AFTER style.css. Only adds what the homepage doesn't have.
+   ========================================================= */
+
+/* ---------- Page header (shared by every inner page) ---------- */
+.page-header {
+  padding-top: calc(76px + clamp(48px, 7vw, 96px));
+}
+.page-header .eyebrow {
+  margin-bottom: 28px;
+}
+.page-header__title {
+  font-weight: 400;
+  font-size: clamp(34px, 5vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 14em;
+  animation: rise 0.9s var(--ease) 0.1s both;
+}
+.page-header__text {
+  margin-top: 22px;
+  max-width: 36em;
+  color: var(--ink-soft);
+  font-size: 16px;
+  animation: rise 0.9s var(--ease) 0.25s both;
+}
+.page-header__media {
+  margin-top: clamp(40px, 6vw, 72px);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  animation: rise 1s var(--ease) 0.35s both;
+}
+.page-header__media img {
+  width: 100%;
+  aspect-ratio: 21/9;
+  object-fit: cover;
+}
+@media (max-width: 640px) {
+  .page-header__media img {
+    aspect-ratio: 4/3;
+  }
+}
+
+/* ---------- Section variants ---------- */
+.section--surface {
+  background: var(--surface);
+}
+.section-head--simple {
+  grid-template-columns: 1fr minmax(0, 360px);
+}
+@media (max-width: 760px) {
+  .section-head--simple {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Prose ---------- */
+.prose {
+  display: grid;
+  gap: 16px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  max-width: 34em;
+}
+.text-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.text-link:hover {
+  color: var(--ink);
+}
+
+/* ---------- Stats ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.stats > div {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.stats > div:nth-child(odd) {
+  padding-right: 20px;
+  border-right: 1px solid var(--line);
+}
+.stats > div:nth-child(even) {
+  padding-left: 24px;
+}
+.stats dt {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.stats dd {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Cards (shared) ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 28px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 260px;
+  transition:
+    transform var(--t),
+    box-shadow var(--t);
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px -22px rgba(27, 26, 25, 0.35);
+}
+.card__num {
+  font-size: 13px;
+  color: var(--accent);
+  margin-bottom: auto;
+}
+.card__title {
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+.card__text {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+@media (max-width: 1000px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    min-height: 0;
+  }
+}
+
+/* ---------- Gallery ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 16px;
+  margin-top: clamp(40px, 6vw, 72px);
+}
+.gallery__item {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  min-height: 240px;
+}
+.gallery__item--tall {
+  grid-row: span 2;
+  min-height: 480px;
+}
+.gallery__item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+.gallery__item:hover img {
+  transform: scale(1.05);
+}
+.gallery__item figcaption {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .gallery {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+  .gallery__item--tall {
+    grid-row: auto;
+    min-height: 320px;
+  }
+}
+
+/* ---------- Process (numbered steps) ---------- */
+.process {
+  margin-top: clamp(40px, 6vw, 72px);
+  border-top: 1px solid var(--line);
+  counter-reset: none;
+}
+.process__item {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 16px 24px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding var(--t);
+}
+.process__item:hover {
+  padding-left: 10px;
+}
+.process__num {
+  font-size: 13px;
+  color: var(--accent);
+  padding-top: 6px;
+}
+.process__title {
+  font-weight: 400;
+  font-size: clamp(22px, 2.4vw, 30px);
+  letter-spacing: -0.02em;
+}
+.process__text {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  max-width: 38em;
+}
+@media (max-width: 560px) {
+  .process__item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+/* ---------- Checklist ---------- */
+.checklist {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 48px;
+  border-top: 1px solid var(--line);
+}
+.checklist li {
+  position: relative;
+  padding: 18px 0 18px 34px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath fill='%23000' d='M9 0a9 9 0 100 18A9 9 0 009 0zm4.2 6.7l-5 5a.8.8 0 01-1.1 0L4.8 9.4a.8.8 0 011.1-1.1l1.8 1.8 4.4-4.4a.8.8 0 011.1 1z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath fill='%23000' d='M9 0a9 9 0 100 18A9 9 0 009 0zm4.2 6.7l-5 5a.8.8 0 01-1.1 0L4.8 9.4a.8.8 0 011.1-1.1l1.8 1.8 4.4-4.4a.8.8 0 011.1 1z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+@media (max-width: 640px) {
+  .checklist {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Table (shared; reuse for dashboards later) ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+  font-size: 14px;
+  text-align: left;
+}
+.table th,
+.table td {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.table thead th {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  background: var(--surface);
+  letter-spacing: 0.02em;
+}
+.table tbody th {
+  font-weight: 500;
+}
+.table tbody tr {
+  transition: background var(--t);
+}
+.table tbody tr:hover {
+  background: var(--surface);
+}
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ---------- FAQ accordion ---------- */
+.faq {
+  border-top: 1px solid var(--line);
+  max-width: 860px;
+}
+.faq__item {
+  border-bottom: 1px solid var(--line);
+}
+.faq__item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 0;
+  font-size: clamp(16px, 1.6vw, 19px);
+  transition: color var(--t);
+}
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+.faq__item summary::after {
+  content: "+";
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 1;
+  transition:
+    transform var(--t),
+    background var(--t),
+    color var(--t),
+    border-color var(--t);
+}
+.faq__item summary:hover {
+  color: var(--accent);
+}
+.faq__item[open] summary::after {
+  content: "–";
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.faq__item p {
+  padding: 0 56px 24px 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+  animation: rise 0.4s var(--ease) both;
+}
+
+/* ---------- CTA band (shared) ---------- */
+.cta {
+  padding-block: var(--section-y);
+  border-top: 1px solid var(--line);
+}
+.cta__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.cta__title {
+  font-weight: 400;
+  font-size: clamp(26px, 3.2vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  max-width: 14em;
+}
+.cta__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Outline button (shared, add to any page) */
+.btn--outline {
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.btn--outline:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}

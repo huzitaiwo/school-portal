@@ -1,0 +1,218 @@
+/* =========================================================
+   SchoolPortal – Form components (shared)
+   Load AFTER style.css (and pages.css where used).
+   ========================================================= */
+
+/* ---------- Form layout ---------- */
+.form {
+  display: grid;
+  gap: 20px;
+}
+.form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 560px) {
+  .form__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Field ---------- */
+.field {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.field__label {
+  font-size: 13px;
+  font-weight: 500;
+}
+.field__hint {
+  font-weight: 400;
+  color: var(--muted);
+}
+.field__error {
+  min-height: 0;
+  font-size: 12px;
+  color: #b3261e;
+  display: none;
+}
+.field.has-error .field__error {
+  display: block;
+}
+
+/* ---------- Inputs ---------- */
+.input {
+  width: 100%;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  line-height: 1.4;
+  transition:
+    border-color var(--t),
+    box-shadow var(--t),
+    background var(--t);
+}
+.input::placeholder {
+  color: var(--muted);
+}
+.input:hover {
+  border-color: #cfc9c2;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(139, 74, 54, 0.14);
+}
+.textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%231b1a19' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+.field.has-error .input {
+  border-color: #b3261e;
+  box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.1);
+}
+
+/* ---------- Form card ---------- */
+.form-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 4vw, 44px);
+}
+.form-card--plain {
+  background: #fff;
+}
+.form-card__title {
+  font-weight: 400;
+  font-size: clamp(22px, 2.4vw, 30px);
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+/* ---------- Button states ---------- */
+.btn--block {
+  width: 100%;
+}
+.btn {
+  position: relative;
+}
+.btn__spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+.btn.is-loading {
+  pointer-events: none;
+  opacity: 0.85;
+}
+.btn.is-loading .btn__spinner {
+  display: inline-block;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Status message (success / error) ---------- */
+.form__status {
+  font-size: 14px;
+  border-radius: var(--radius-sm);
+  display: none;
+  padding: 14px 16px;
+}
+.form__status.is-success {
+  display: block;
+  background: #e8f3ec;
+  color: #1d5c34;
+}
+.form__status.is-error {
+  display: block;
+  background: #fbeaea;
+  color: #8c1d18;
+}
+
+/* ---------- Contact page layout ---------- */
+.section--tight-top {
+  padding-top: 0;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.info-list {
+  border-top: 1px solid var(--line);
+}
+.info-list li {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.info-list__label {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.eyebrow--plain {
+  border-top: 0;
+  padding-top: 0;
+}
+.prose-lead {
+  margin-top: 24px;
+  max-width: 30em;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+/* ---------- Map ---------- */
+.map {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+}
+.map iframe {
+  display: block;
+  width: 100%;
+  height: 420px;
+  border: 0;
+}
+.map__placeholder {
+  height: 420px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 14px;
+}

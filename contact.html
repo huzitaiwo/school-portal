@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | SchoolPortal</title>
+    <meta
+      name="description"
+      content="Contact SchoolPortal, find our address and opening hours, or schedule a campus visit."
+    />
+    <link rel="icon" href="assets/images/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="css/forms.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ========== NAVBAR (shared component) ========== -->
+    <header class="navbar navbar--solid" id="navbar">
+      <div class="container navbar__inner">
+        <a href="index.html" class="brand" aria-label="SchoolPortal home">
+          <img
+            src="assets/images/logo-light.svg"
+            alt=""
+            class="brand__logo"
+            width="28"
+            height="28"
+          />
+          <span class="brand__name">SchoolPortal</span>
+        </a>
+
+        <nav class="nav" id="nav" aria-label="Main navigation">
+          <ul class="nav__list">
+            <li><a href="about.html" class="nav__link">About</a></li>
+            <li><a href="academics.html" class="nav__link">Academics</a></li>
+            <li><a href="admissions.html" class="nav__link">Admissions</a></li>
+            <li><a href="contact.html" class="nav__link">Contact</a></li>
+            <li>
+              <a href="student/result.html" class="btn btn--light btn--sm"
+                >Check Result</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ========== PAGE HEADER ========== -->
+      <section class="page-header">
+        <div class="container">
+          <p class="eyebrow">/ Contact</p>
+          <h1 class="page-header__title">We'd love to hear from you.</h1>
+          <p class="page-header__text">
+            Questions about admission, academics, or results? Send us a message
+            and our team will get back to you.
+          </p>
+        </div>
+      </section>
+
+      <!-- ========== CONTACT INFO + FORM ========== -->
+      <section class="section section--tight-top" id="message">
+        <div class="container contact-grid">
+          <div class="contact-info reveal">
+            <ul class="info-list">
+              <li>
+                <p class="info-list__label">Address</p>
+                <address>
+                  SchoolPortal<br />[Street Address, City, Country]
+                </address>
+              </li>
+              <li>
+                <p class="info-list__label">Phone</p>
+                <p>[Phone Number]</p>
+              </li>
+              <li>
+                <p class="info-list__label">Email</p>
+                <p>[Email Address]</p>
+              </li>
+              <li>
+                <p class="info-list__label">Office hours</p>
+                <p>Monday – Friday<br />[8:00 AM – 4:00 PM]</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="form-card reveal">
+            <h2 class="form-card__title">Send us a message</h2>
+            <form class="form" data-form novalidate>
+              <div class="form__row">
+                <div class="field">
+                  <label class="field__label" for="c-name">Full name</label>
+                  <input
+                    class="input"
+                    type="text"
+                    id="c-name"
+                    name="name"
+                    autocomplete="name"
+                    required
+                  />
+                  <p class="field__error" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="c-email"
+                    >Email address</label
+                  >
+                  <input
+                    class="input"
+                    type="email"
+                    id="c-email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                  />
+                  <p class="field__error" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form__row">
+                <div class="field">
+                  <label class="field__label" for="c-phone"
+                    >Phone <span class="field__hint">(optional)</span></label
+                  >
+                  <input
+                    class="input"
+                    type="tel"
+                    id="c-phone"
+                    name="phone"
+                    autocomplete="tel"
+                  />
+                  <p class="field__error" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="c-topic">Topic</label>
+                  <select
+                    class="input select"
+                    id="c-topic"
+                    name="topic"
+                    required
+                  >
+                    <option value="">Select a topic</option>
+                    <option>Admissions</option>
+                    <option>Academics</option>
+                    <option>Result checking</option>
+                    <option>Fees and payments</option>
+                    <option>Other</option>
+                  </select>
+                  <p class="field__error" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="c-message">Message</label>
+                <textarea
+                  class="input textarea"
+                  id="c-message"
+                  name="message"
+                  rows="5"
+                  minlength="10"
+                  required
+                ></textarea>
+                <p class="field__error" role="alert"></p>
+              </div>
+
+              <button type="submit" class="btn btn--dark btn--block">
+                <span class="btn__label">Send message</span>
+                <span class="btn__spinner" aria-hidden="true"></span>
+              </button>
+              <p class="form__status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SCHEDULE A VISIT ========== -->
+      <section class="section section--surface" id="visit">
+        <div class="container contact-grid">
+          <div class="reveal">
+            <p class="eyebrow eyebrow--plain">/ Schedule a visit</p>
+            <h2 class="statement statement--md">
+              <span class="muted">See the school for yourself.</span> Book a
+              campus tour and meet our team.
+            </h2>
+            <p class="prose-lead">
+              Tours take about [45 minutes] and include classrooms,
+              laboratories, and a conversation with our admissions team.
+            </p>
+          </div>
+
+          <div class="form-card form-card--plain reveal">
+            <form class="form" data-form novalidate>
+              <div class="form__row">
+                <div class="field">
+                  <label class="field__label" for="v-name"
+                    >Parent / guardian name</label
+                  >
+                  <input
+                    class="input"
+                    type="text"
+                    id="v-name"
+                    name="name"
+                    autocomplete="name"
+                    required
+                  />
+                  <p class="field__error" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="v-phone">Phone</label>
+                  <input
+                    class="input"
+                    type="tel"
+                    id="v-phone"
+                    name="phone"
+                    autocomplete="tel"
+                    required
+                  />
+                  <p class="field__error" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form__row">
+                <div class="field">
+                  <label class="field__label" for="v-date"
+                    >Preferred date</label
+                  >
+                  <input
+                    class="input"
+                    type="date"
+                    id="v-date"
+                    name="date"
+                    data-min-today
+                    required
+                  />
+                  <p class="field__error" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="v-time"
+                    >Preferred time</label
+                  >
+                  <select class="input select" id="v-time" name="time" required>
+                    <option value="">Select a time</option>
+                    <option>[9:00 AM]</option>
+                    <option>[11:00 AM]</option>
+                    <option>[1:00 PM]</option>
+                  </select>
+                  <p class="field__error" role="alert"></p>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn--dark btn--block">
+                <span class="btn__label">Request a visit</span>
+                <span class="btn__spinner" aria-hidden="true"></span>
+              </button>
+              <p class="form__status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== MAP ========== -->
+      <section class="section section--tight-top" id="map">
+        <div class="container">
+          <div class="map reveal">
+            <!-- Replace this block with your Google Maps <iframe> embed when the address is confirmed -->
+            <div class="map__placeholder">
+              <p>[Embed map here]</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER (shared component) ========== -->
+    <footer class="footer" id="contact">
+      <div class="container footer__grid">
+        <div class="footer__cta">
+          <h2 class="footer__title">
+            Give your child a place to learn, grow, and belong.
+          </h2>
+          <p class="footer__text">
+            At SchoolPortal, every student is welcomed, supported, and
+            encouraged to explore their potential. We invite your family to
+            discover what makes our community special.
+          </p>
+          <a href="admissions.html" class="btn btn--light">Apply Now</a>
+        </div>
+
+        <div class="footer__visit">
+          <p class="footer__label">Visit us</p>
+          <address class="footer__address">
+            SchoolPortal<br />
+            [Street Address, City, Country]
+          </address>
+          <p class="footer__hours">Monday – Friday<br />[8:00 AM – 4:00 PM]</p>
+          <p class="footer__hours">[Phone Number]<br />[Email Address]</p>
+        </div>
+
+        <nav class="footer__col" aria-label="Explore">
+          <p class="footer__label">Explore</p>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="academics.html">Academic programs</a></li>
+            <li><a href="about.html#student-life">Student life</a></li>
+            <li><a href="about.html#campus">Campus</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-label="Admissions">
+          <p class="footer__label">Admissions</p>
+          <ul>
+            <li><a href="admissions.html#apply">How to apply</a></li>
+            <li><a href="admissions.html#fees">Tuition &amp; fees</a></li>
+            <li><a href="contact.html#visit">Schedule a visit</a></li>
+            <li><a href="student/result.html">Check result</a></li>
+            <li><a href="admissions.html#faqs">FAQs</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="container footer__bottom">
+        <p>© <span id="year"></span> SchoolPortal. All rights reserved.</p>
+        <a href="admin/login.html">Staff login</a>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/forms.js"></script>
+  </body>
+</html>
